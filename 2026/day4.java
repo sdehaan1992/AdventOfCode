@@ -12,21 +12,18 @@ public class day4 {
         long startp1 = System.nanoTime();
         long p1 = calculate();
         long endp1 = System.nanoTime();
-        System.out.println("Part 1: " + p1 + " in " + (endp1 - startp1)/1000000 + " ms");
+        System.out.println("Part 1: " + p1 + " in " + (endp1 - startp1) / 1000000 + " ms");
         long startp2 = System.nanoTime();
         long p2 = calculate2();
         long endp2 = System.nanoTime();
-        System.out.println("Part 2: " + p2 + " in " + (endp2 - startp2)/1000000 + " ms");
+        System.out.println("Part 2: " + p2 + " in " + (endp2 - startp2) / 1000000 + " ms");
     }
 
     private static long calculate() throws IOException {
-        List<String> codes =
-            Files.readAllLines(Path.of("C:\\Users\\shaan\\Documents\\AdventOfCode\\2026\\input\\input"));
-        long instructions = 0L;
-        for (String code : codes) {
-            instructions += calculateMinimumInstructions(code);
-        }
-        return instructions;
+        return Files.readAllLines(Path.of("C:\\Users\\shaan\\Documents\\AdventOfCode\\2026\\input\\input"))
+                    .stream()
+                    .map(day4::calculateMinimumInstructions)
+                    .reduce(0L, Long::sum);
     }
 
     private static long calculate2() throws IOException {
