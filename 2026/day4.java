@@ -2,7 +2,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * @author Sander de Haan
@@ -10,14 +9,14 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public class day4 {
     public static void main(String[] args) throws IOException {
-        long startp1 = System.currentTimeMillis();
+        long startp1 = System.nanoTime();
         long p1 = calculate();
-        long endp1 = System.currentTimeMillis();
-        System.out.println("Part 1: " + p1 + " in " + (endp1 - startp1) + " ms");
-        long startp2 = System.currentTimeMillis();
+        long endp1 = System.nanoTime();
+        System.out.println("Part 1: " + p1 + " in " + (endp1 - startp1)/1000000 + " ms");
+        long startp2 = System.nanoTime();
         long p2 = calculate2();
-        long endp2 = System.currentTimeMillis();
-        System.out.println("Part 2: " + p2 + " in " + (endp2 - startp2) + " ms");
+        long endp2 = System.nanoTime();
+        System.out.println("Part 2: " + p2 + " in " + (endp2 - startp2)/1000000 + " ms");
     }
 
     private static long calculate() throws IOException {
@@ -36,9 +35,9 @@ public class day4 {
     }
 
     private static long calculateMinimumInstructions(String barcode) {
+        char[] charArray = barcode.toCharArray();
         for (int i = 1; i <= barcode.length(); i++) {
             char[] array = new char[i];
-            char[] charArray = barcode.toCharArray();
             int j = 0;
             for (; j < charArray.length; j++) {
                 char c = charArray[j];
